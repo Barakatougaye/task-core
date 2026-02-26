@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 import sn.isi.l3gl.core.task_core.entities.Task;
 import sn.isi.l3gl.core.task_core.repositories.TaskRepository;
 
+import java.util.List;
+
 @Service
 public class TaskService {
 
@@ -20,4 +22,10 @@ public class TaskService {
         task.setStatus(Task.TaskStatus.TODO);
         return taskRepository.save(task);
     }
+
+    // Version 0.1.0-SNAPSHOT
+    public List<Task> listTasks() {
+        return taskRepository.findAll();
+    }
+
 }
